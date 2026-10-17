@@ -38,10 +38,21 @@
             </div>
             <div class="dashboard-layout">
                 <aside class="dash-sidebar" id="dashSidebar">
-                    <div class="dash-side-brand" style="display: flex; justify-content: flex-end; padding: 15px; border-bottom: 1px solid var(--line); margin-bottom: 10px;">
-                        <button aria-label="Close dashboard menu" type="button" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text);" onclick="document.getElementById('dashSidebar').classList.remove('open')">
+                    <div class="dash-side-brand">
+                        <a class="brand" href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:8px; flex:1;">
+                            <span class="logo"><i class="fa-solid fa-bolt"></i></span>
+                            <span>VoltGrid</span>
+                        </a>
+                        <button aria-label="Close dashboard menu" class="dash-close-btn" type="button" onclick="closeDashMenu()">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
+                    </div>
+                    <div class="dash-side-profile">
+                        <div class="dash-profile-avatar">AJ</div>
+                        <div class="dash-profile-info">
+                            <strong>Arjun Joshi</strong>
+                            <span>arjun@voltgrid.io</span>
+                        </div>
                     </div>
                     <nav aria-label="Driver dashboard" class="dash-side-nav">
                         <a data-dash-view="overview" href="#dashboard" class="active"><i
@@ -70,6 +81,21 @@
                 </aside>
                 <div class="dash-overlay" id="dashOverlay"></div>
                 <main class="dashboard-content">
+                    <div class="dash-topbar">
+                        <div class="dash-topbar-right">
+                            <button class="dash-topbar-btn" aria-label="Notifications" type="button" id="dashBellBtn">
+                                <i class="fa-regular fa-bell"></i>
+                                <span class="dash-notif-badge">3</span>
+                            </button>
+                            <div class="dash-topbar-profile">
+                                <div class="dash-profile-avatar small">AJ</div>
+                                <div class="dash-topbar-profile-info">
+                                    <strong>Arjun Joshi</strong>
+                                    <span>Admin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="dash-page active" data-dash-page="overview">
                         <div class="dash-top improved">
                             <div>

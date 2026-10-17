@@ -868,6 +868,154 @@ textarea {
     padding: 24px 0 50px
 }
 
+/* ── Topbar (desktop only: bell + profile) ── */
+.dash-topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 2px 18px;
+}
+
+.dash-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.dash-topbar-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .18s, box-shadow .18s
+}
+
+.dash-topbar-btn:hover {
+    background: var(--surface2);
+    box-shadow: 0 4px 14px rgba(0,0,0,.08)
+}
+
+.dash-notif-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+    background: #e55;
+    color: #fff;
+    border-radius: 50%;
+    font-size: .6rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: badgePulse 2s ease-in-out infinite
+}
+
+@keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229,85,85,.5) }
+    50%       { box-shadow: 0 0 0 5px rgba(229,85,85,0) }
+}
+
+.dash-topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: background .18s, box-shadow .18s
+}
+
+.dash-topbar-profile:hover {
+    background: var(--surface2);
+    box-shadow: 0 4px 14px rgba(0,0,0,.07)
+}
+
+.dash-topbar-profile-info {
+    display: flex;
+    flex-direction: column
+}
+
+.dash-topbar-profile-info strong {
+    font-size: .82rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text)
+}
+
+.dash-topbar-profile-info span {
+    font-size: .7rem;
+    color: var(--brand);
+    font-weight: 700
+}
+
+/* ── Avatar (shared) ── */
+.dash-profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color: #fff;
+    font: 800 .85rem/1 Manrope;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: .03em
+}
+
+.dash-profile-avatar.small {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: .75rem
+}
+
+/* ── Sidebar profile card (mobile/tab only) ── */
+.dash-side-profile {
+    display: none;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: var(--surface2);
+    margin-bottom: 4px
+}
+
+.dash-profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0
+}
+
+.dash-profile-info strong {
+    font-size: .82rem;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.dash-profile-info span {
+    font-size: .68rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
 .dash-top {
     display: flex;
     justify-content: space-between;
@@ -1277,7 +1425,7 @@ tr:last-child td {
     }
 }
 
-@media(max-width:1000px) {
+@media(max-width:1024px) {
     .nav-links {
         display: none
     }
@@ -1305,27 +1453,49 @@ tr:last-child td {
         border-radius: 18px;
         padding: 10px;
         box-shadow: var(--shadow);
-        display: none
+        display: none;
+        max-height: calc(100vh - 85px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        z-index: 1001;
     }
 
     .mobile-menu.open {
-        display: grid
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
     }
 
     .mobile-menu a,
     .mobile-menu button {
-        min-height: 44px;
-        padding: 10px 12px;
+        min-height: 40px;
+        padding: 8px 12px;
         border-radius: 11px;
         background: transparent;
         color: var(--text);
-        text-align: left;
-        font-weight: 800
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        width: 100%;
+        font-weight: 800;
     }
 
     .mobile-menu a:hover,
     .mobile-menu button:hover {
         background: var(--surface2)
+    }
+
+    .mobile-menu a.active {
+        background: var(--brand);
+        color: #fff;
+        font-weight: 800;
+    }
+
+    .mobile-menu a.active:hover {
+        background: var(--brand2);
+        color: #fff;
     }
 
     .hero-grid,
@@ -1614,7 +1784,7 @@ tr:last-child td {
     text-align: center
 }
 
-@media(max-width:1000px) {
+@media(max-width:1024px) {
     .nav-actions .nav-page-btn {
         display: none
     }
@@ -1715,6 +1885,41 @@ html[data-theme=dark] .social:nth-child(2) i {
     gap: 10px;
     padding: 4px 5px 18px;
     border-bottom: 1px solid var(--line)
+}
+
+.dash-side-brand .brand {
+    font: 800 1.1rem/1 Manrope;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1
+}
+
+.dash-side-brand .brand .logo {
+    width: 32px;
+    height: 32px;
+    font-size: .95rem
+}
+
+/* Close button — hidden on desktop, visible on tablet/mobile */
+.dash-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    cursor: pointer;
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    transition: background .18s
+}
+
+.dash-close-btn:hover {
+    background: var(--surface2)
 }
 
 .dash-side-brand strong {
@@ -2258,7 +2463,7 @@ html[data-theme=dark] .map-label {
     font-size: .62rem
 }
 
-@media(max-width:1000px) {
+@media(max-width:1024px) {
     .dashboard-shell {
         padding-top: 12px
     }
@@ -2296,6 +2501,19 @@ html[data-theme=dark] .map-label {
 
     .dash-sidebar.open {
         transform: none
+    }
+
+    .dash-close-btn {
+        display: flex
+    }
+
+    /* Hide desktop topbar, show sidebar profile on tablet/mobile */
+    .dash-topbar {
+        display: none
+    }
+
+    .dash-side-profile {
+        display: flex
     }
 
     .dash-overlay {
@@ -2532,7 +2750,7 @@ html[data-theme=dark] .map-label {
     height: 150px
 }
 
-@media(max-width:1000px) {
+@media(max-width:1024px) {
     .nav-dashboard-link {
         display: none
     }
@@ -2790,8 +3008,8 @@ html.route-dashboard.route-profile .page#dashboard .dash-page[data-dash-page="pr
 
 #about .grid-3 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 #about .card {
@@ -2827,13 +3045,25 @@ html.route-dashboard.route-profile .page#dashboard .dash-page[data-dash-page="pr
 }
 
 #network .section-head {
-    text-align: left;
+    text-align: center;
+}
+
+#network .section-head .eyebrow {
+    margin: 0 auto;
+    display: inline-flex;
 }
 
 #network .grid-3 {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+}
+
+#network .grid-3 > *:nth-child(3):last-child {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
 #network .card {
@@ -2882,7 +3112,7 @@ html.route-dashboard.route-profile .page#dashboard .dash-page[data-dash-page="pr
 }
 
 /* Dashboard nav bar fixed and aligned on mobile/tab view */
-@media(max-width: 1000px) {
+@media(max-width: 1024px) {
     .dash-mobilebar {
         position: sticky !important;
         top: 0 !important;
@@ -2903,7 +3133,7 @@ html.route-dashboard.route-profile .page#dashboard .dash-page[data-dash-page="pr
 }
 
 /* 3rd card in grid-3 centering on tablet view without expanding */
-@media(max-width: 1000px) and (min-width: 641px) {
+@media(max-width: 1024px) and (min-width: 641px) {
     .grid-3>*:nth-child(3):last-child {
         grid-column: 1 / -1 !important;
         justify-self: center !important;
@@ -2912,7 +3142,7 @@ html.route-dashboard.route-profile .page#dashboard .dash-page[data-dash-page="pr
 }
 
 /* Ensure sidebar slides from the right */
-@media(max-width: 1000px) {
+@media(max-width: 1024px) {
     .dash-sidebar {
         left: auto !important;
         right: 0 !important;
@@ -3111,3 +3341,305 @@ body.home-two-page #home2 > .hero .btn.primary { --brand: #13b879; }
   body.home-two-page #home2 > .hero .hero-art { height: 250px; border-radius: 16px; }
   body.home-two-page #home2 > .hero .floating { right: 10px; bottom: 10px; max-width: 48%; padding: 9px 11px; font-size: .76rem; }
 }
+
+/* ============================================================
+   2026-10-17 Layout & Responsive Refinements
+   ============================================================ */
+
+/* 1. Navbar hamburger at 1024px */
+@media(max-width: 1024px) {
+    .nav-links {
+        display: none !important;
+    }
+    .hamb {
+        display: block !important;
+    }
+}
+
+/* 2. Home 2: "Your next charge is only a few taps away" section */
+.ready-section {
+    padding: 24px 0 !important;
+}
+.ready-cta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+.ready-cta-grid .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 32px 30px !important;
+}
+.ready-cta-grid .ready-img-box {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+.ready-cta-grid .ready-img-box img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+}
+@media(max-width: 1024px) {
+    .ready-cta-grid {
+        grid-template-columns: 1fr;
+    }
+    .ready-cta-grid .ready-img-box {
+        height: 220px;
+    }
+    .ready-cta-grid .ready-img-box img {
+        height: 220px !important;
+    }
+}
+
+/* 3. About page: "Clarity at every charging step" 2 cards & 4 images */
+.about-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.about-image-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px;
+}
+.about-image-strip .gallery-img {
+    height: 155px;
+    width: 100%;
+    object-fit: cover;
+}
+@media(max-width: 1024px) {
+    .about-principles-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+    }
+    .about-image-strip {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+    }
+}
+@media(max-width: 600px) {
+    .about-image-strip {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+    }
+    .about-image-strip .gallery-img {
+        height: 180px;
+    }
+}
+
+/* 4. About page: Fix excess space above Our Mission & Our Vision */
+.story-section + .story-section {
+    padding-top: 0 !important;
+}
+
+/* 5. Services page: "Support for the complete charging journey" tab view 3rd card center & reduce space after section */
+@media(max-width: 1024px) and (min-width: 601px) {
+    .service-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .service-feature-grid > *:nth-child(3):last-child {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: 100% !important;
+        max-width: calc(50% - 11px) !important;
+    }
+}
+.service-journey-section {
+    padding-bottom: 12px !important;
+}
+.service-journey-section + .section {
+    padding-top: 12px !important;
+}
+
+/* ============================================================
+   Network Page Layout & Responsive Updates
+   ============================================================ */
+
+/* 1, 2, 3. Section heads centered */
+#network .section-head {
+    text-align: center !important;
+    margin: 0 auto 24px !important;
+}
+#network .section-head .eyebrow {
+    margin: 0 auto !important;
+    display: inline-flex !important;
+}
+#network .section-head h2,
+#network .section-head p {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* 4 & 5. Destination card and Progress clear card full width like other cards */
+#network .grid-3 > *:nth-child(3):last-child {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* 6. Network coverage text centered, and in tab/mob view heading centered on next line */
+.network-coverage-card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2rem !important;
+}
+.network-coverage-card .col-1,
+.network-coverage-card .col-2 {
+    text-align: center !important;
+}
+.network-coverage-card .col-1 .eyebrow {
+    display: inline-flex !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+.network-coverage-card h2 {
+    text-align: center !important;
+    margin: 0 auto !important;
+}
+@media(max-width: 1024px) {
+    #network .network-coverage-card {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 16px !important;
+        padding: 30px 20px !important;
+    }
+    #network .network-coverage-card .col-1,
+    #network .network-coverage-card .col-2 {
+        width: 100% !important;
+        text-align: center !important;
+    }
+    #network .network-coverage-card h2 {
+        text-align: center !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* 7. Mobile view Station discovery section: image full width, content full width on next line */
+@media(max-width: 640px) {
+    #network .card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        padding: 18px !important;
+    }
+    #network .card img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 220px !important;
+        border-radius: 16px !important;
+    }
+    #network .card .media-copy {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 0 !important;
+    }
+}
+
+/* 8. Network visuals section: tab & mob view keep one by one, uncropped naturally */
+@media(max-width: 1024px) {
+    #network .image-strip {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+    #network .image-strip .gallery-item {
+        width: 100% !important;
+    }
+    #network .image-strip .gallery-img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9 !important;
+        max-height: 480px !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 18px !important;
+    }
+    #network .image-strip figcaption {
+        text-align: center !important;
+        margin-top: 10px !important;
+        font-size: 0.88rem !important;
+    }
+}
+
+/* Services page: Our EV charging services cards with parallel links in all views */
+.service-feature-grid .media-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+.service-feature-grid .media-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+}
+.service-feature-grid .media-copy p {
+    flex-grow: 1 !important;
+    margin-bottom: 16px !important;
+}
+.service-feature-grid .media-copy .text-link {
+    margin-top: auto !important;
+    align-self: flex-start !important;
+    display: inline-flex !important;
+}
+
+/* About page: EV charging expertise 3 cards layout & responsiveness */
+#about .grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+@media(max-width: 1024px) and (min-width: 641px) {
+    #about .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+    #about .grid-3 > *:nth-child(3):last-child {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: 100% !important;
+        max-width: calc(50% - 8px) !important;
+    }
+}
+@media(max-width: 640px) {
+    #about .grid-3 {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+}
+
+/* Mobile menu centered and fully accessible from 1024px to mobile view */
+@media(max-width: 1024px) {
+    .mobile-menu {
+        max-height: calc(100vh - 85px) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        z-index: 1001 !important;
+    }
+    .mobile-menu a,
+    .mobile-menu button,
+    .mobile-menu .nav-control {
+        text-align: center !important;
+        justify-content: center !important;
+        align-items: center !important;
+        display: flex !important;
+        width: 100% !important;
+    }
+}
+
+
+
