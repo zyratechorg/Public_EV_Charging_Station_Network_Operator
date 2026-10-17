@@ -2971,3 +2971,143 @@ html[data-theme=dark] .mission-panel, html[data-theme=dark] .explorer-details { 
 html[data-theme=dark] .mission-panel .muted, html[data-theme=dark] .explorer-details .muted { color:var(--muted); }
 @media(max-width:900px) { .service-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .explorer-layout { grid-template-columns:1fr; } #home2 > .hero .hero-grid { grid-template-columns:1fr; } #home2 > .hero .hero-art { min-height:300px; } #home2 > .hero .hero-art img { min-height:300px; height:380px; } }
 @media(max-width:600px) { .confidence-visual, .mission-grid, .service-feature-grid { grid-template-columns:1fr; } .confidence-visual img { height:190px; } .final-cta { align-items:flex-start; flex-direction:column; } .final-cta .actions { width:100%; flex-wrap:wrap; } .explorer-map { min-height:300px; } #home2 > .hero { padding:38px 0 28px; } #home2 > .hero .hero-art, #home2 > .hero .hero-art img { min-height:260px; height:260px; } .section-card-img { height:190px; } }
+
+/* Final correction: make Home 2 hero unmistakably different from Home 1.
+   Home 2 is an editorial, centered banner with a wide cinematic image below. */
+#home2 > .hero {
+  padding: clamp(48px, 7vw, 92px) 0 54px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+}
+#home2 > .hero .hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 34px;
+}
+#home2 > .hero .hero-copy {
+  width: min(100%, 900px);
+  margin-inline: auto;
+  padding: 0;
+  text-align: center;
+}
+#home2 > .hero .hero-copy .eyebrow { margin-inline: auto; }
+#home2 > .hero .hero-copy h1 {
+  max-width: 900px;
+  margin: 20px auto 0;
+  font-size: clamp(2.7rem, 6.3vw, 5.8rem);
+  line-height: 1.08;
+}
+#home2 > .hero .hero-copy .lead { max-width: 690px; margin: 20px auto 0; }
+#home2 > .hero .hero-copy .actions { justify-content: center; margin-top: 26px; }
+#home2 > .hero .hero-art {
+  width: 100%;
+  min-height: 0;
+  height: clamp(260px, 39vw, 490px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #09251a;
+  box-shadow: var(--shadow);
+}
+#home2 > .hero .hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 54%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: saturate(1.06);
+}
+#home2 > .hero .hero-art:before {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(3,18,12,.48));
+}
+#home2 > .hero .hero-art:after {
+  z-index: 2;
+  left: 22px;
+  bottom: 22px;
+  font-size: .75rem;
+}
+#home2 > .hero .floating { z-index: 3; left: auto; right: 22px; bottom: 22px; }
+@media (max-width: 600px) {
+  #home2 > .hero { padding: 42px 0 34px; }
+  #home2 > .hero .hero-grid { gap: 25px; }
+  #home2 > .hero .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); }
+  #home2 > .hero .hero-art { height: 260px; border-radius: 18px; }
+  #home2 > .hero .hero-art:after { left: 12px; bottom: 12px; max-width: 55%; font-size: .62rem; }
+  #home2 > .hero .floating { right: 12px; bottom: 12px; max-width: 45%; padding: 10px; font-size: .78rem; }
+}
+
+
+/* Final reviewed refinement: isolate Home 2's editorial hero from Home 1. */
+body.home-two-page #home2 > .hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(42px, 6.5vw, 88px) 0 clamp(34px, 5vw, 64px);
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+}
+body.home-two-page #home2 > .hero .container.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 42px);
+}
+body.home-two-page #home2 > .hero .hero-copy {
+  width: min(100%, 980px);
+  margin-inline: auto;
+  padding: 0 12px;
+  text-align: center;
+}
+body.home-two-page #home2 > .hero .hero-copy .eyebrow { margin-inline: auto; }
+body.home-two-page #home2 > .hero .hero-copy h1 {
+  max-width: 960px;
+  margin: 18px auto 0;
+  font-size: clamp(2.65rem, 6.2vw, 5.65rem);
+  line-height: 1.14;
+  padding-block: .04em .12em;
+  overflow: visible;
+  letter-spacing: -.045em;
+}
+body.home-two-page #home2 > .hero .hero-copy h1 span { display: block; }
+body.home-two-page #home2 > .hero .hero-copy .lead { max-width: 700px; margin: 18px auto 0; }
+body.home-two-page #home2 > .hero .hero-copy .actions { justify-content: center; margin-top: 26px; }
+body.home-two-page #home2 > .hero .hero-art {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 39vw, 500px);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 28px);
+  background: #09251a;
+  box-shadow: var(--shadow);
+}
+body.home-two-page #home2 > .hero .hero-art img {
+  display: block;
+  width: 100%; height: 100%; min-height: 0;
+  object-fit: cover; object-position: center 54%;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+body.home-two-page #home2 > .hero .hero-art:before {
+  content: ""; position: absolute; inset: 45% 0 0; z-index: 1;
+  pointer-events: none; background: linear-gradient(180deg, transparent, rgba(3,18,12,.48));
+}
+body.home-two-page #home2 > .hero .floating { z-index: 2; left: auto; right: 22px; bottom: 22px; }
+/* Preserve the green brand accent in both theme modes while using surface tokens for contrast. */
+body.home-two-page #home2 > .hero .eyebrow,
+body.home-two-page #home2 > .hero .btn.primary { --brand: #13b879; }
+@media (max-width: 600px) {
+  body.home-two-page #home2 > .hero { padding: 38px 0 30px; }
+  body.home-two-page #home2 > .hero .container.hero-grid { gap: 23px; }
+  body.home-two-page #home2 > .hero .hero-copy { padding-inline: 4px; }
+  body.home-two-page #home2 > .hero .hero-copy h1 { font-size: clamp(2.15rem, 9.8vw, 3.35rem); line-height: 1.16; letter-spacing: -.035em; }
+  body.home-two-page #home2 > .hero .hero-copy .actions { gap: 10px; flex-wrap: wrap; }
+  body.home-two-page #home2 > .hero .hero-art { height: 250px; border-radius: 16px; }
+  body.home-two-page #home2 > .hero .floating { right: 10px; bottom: 10px; max-width: 48%; padding: 9px 11px; font-size: .76rem; }
+}
